@@ -14,6 +14,8 @@ public class ProdutosService {
     @Autowired
     private ProdutosRepositorio produtosRepositorio;
 
+    private ProdutosService marcasService;
+
     public List<Produtos> listarTodos() {
         return produtosRepositorio.findAll();
     }
@@ -58,6 +60,7 @@ public class ProdutosService {
         Produtos saida = new Produtos();
         saida.setNome(entrada.getNome());
         saida.setDescricao(entrada.getDescricao());
+        saida.setMarca(marcasService.listarPorId(entrada.getMarcaId()));
 
         return saida;
     }
